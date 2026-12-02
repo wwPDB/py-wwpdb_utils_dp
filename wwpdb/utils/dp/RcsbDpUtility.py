@@ -140,6 +140,7 @@
 #                     "annot-update-metal-coordination-to-ccd"
 # 10-Sep-2026 ep  Add "firstblockdiags" parameter to annot-sf-convert
 # 07-Oct-2026 ep  Add Literal types for known operations (RcsbDpOp) used by op()
+# 17-Nov-2026 zf  Add "annot-assembly-tasks"
 #
 ##
 """
@@ -277,6 +278,7 @@ AnnotationOp = Literal[
     "annot-validation",
     "annot-site",
     "annot-rcsb2pdbx",
+    "annot-assembly-tasks",
     "annot-consolidated-tasks",
     "annot-wwpdb-validate-all",
     "annot-wwpdb-validate-all-v2",
@@ -985,6 +987,18 @@ class RcsbDpUtility:
             cmdPath = os.path.join(self.__annotAppsPath, "bin", "UpdatePTMAnnotation")
             thisCmd = " ; " + cmdPath
             cmd += thisCmd + " -input " + iPath + " -output " + oPath + " -ptm_pcm_output pcm.csv -log annot-step.log "
+            #
+            cmd += " > " + tPath + " 2>&1 ; cat " + tPath + " >> " + lPath
+            cmd += " ; cat annot-step.log " + " >> " + lPath
+
+        elif op == "annot-assembly-tasks":
+            cmdPath = os.path.join(self.__annotAppsPath, "bin", "UpdateAssemblyInfo")
+            thisCmd = " ; " + cmdPath
+            cmd += thisCmd + " -input " + iPath + " -output " + oPath + " -log annot-step.log "
+            #
+            if "assembly_type" in self.__inputParamDict:
+                assembly_type = self.__inputParamDict["assembly_type"]
+                cmd += " -assembly_type " + assembly_type
             #
             cmd += " > " + tPath + " 2>&1 ; cat " + tPath + " >> " + lPath
             cmd += " ; cat annot-step.log " + " >> " + lPath
@@ -3202,6 +3216,7 @@ class RcsbDpUtility:
             or (op == "annot-get-pdb-file")
             or (op == "annot-add-version-info")
             or (op == "annot-get-em-exp-info")
+            or (op == "annot-assembly-tasks")
             or (op == "annot-consolidated-tasks")
             or (op == "chem-comp-instance-update")
         ):
