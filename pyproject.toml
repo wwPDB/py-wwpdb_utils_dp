@@ -21,11 +21,13 @@ classifiers = [
     "Programming Language :: Python :: 3.8",
 ]
 dependencies = [
-    "gemmi >= 0.4",
     "mmcif >= 0.18",
     "wwpdb.io >= 1.4.0",
     "wwpdb.utils.config >= 0.34",
 ]
+
+# If center of mass calculation or density maps requied
+gemmi = ["gemmi >= 0.4"]
 
 requires-python = ">=3.8"
 
