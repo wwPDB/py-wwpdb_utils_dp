@@ -26,12 +26,11 @@ dependencies = [
     "wwpdb.utils.config >= 0.34",
 ]
 
-# If center of mass calculation or density maps requied
-gemmi = ["gemmi >= 0.4"]
-
 requires-python = ">=3.8"
 
 [project.optional-dependencies]
+# If center of mass calculation or density maps requied
+gemmi = ["gemmi >= 0.4"]
 
 [project.scripts]
 
